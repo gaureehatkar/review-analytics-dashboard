@@ -1,0 +1,61 @@
+import pandas as pd
+import random
+import datetime
+
+random.seed(42)
+
+positive_reviews = [
+    "Absolutely love this product, works perfectly!",
+    "Great quality, exceeded my expectations.",
+    "Fast delivery and excellent packaging.",
+    "Very happy with this purchase, highly recommend.",
+    "Outstanding performance, worth every penny.",
+    "Best product I have bought this year.",
+    "Superb build quality and great value for money.",
+    "Works exactly as described, very satisfied.",
+    "Impressive product, will definitely buy again.",
+    "Top notch quality, no complaints at all.",
+    "Fantastic item, my whole family loves it.",
+    "Exceeded expectations, very durable and sturdy.",
+    "Perfect fit and finish, looks and feels premium.",
+    "Amazing product at this price point, great deal.",
+    "Delivery was quick and product is excellent.",
+    "Very reliable and extremely easy to use.",
+    "Solid construction, feels very premium.",
+    "Highly satisfied, would recommend to all friends.",
+    "Great customer experience overall, 5 stars.",
+    "Product works flawlessly, very impressed.",
+    "Brilliant product, does exactly what it says.",
+    "Loved the packaging and the product quality.",
+    "Very smooth experience from order to delivery.",
+    "Exceptional value, better than expected.",
+    "Would buy again without any hesitation.",
+    "Perfect product, no issues whatsoever.",
+    "Really good quality for the price paid.",
+    "Highly durable and well designed product.",
+    "Looks great and functions even better.",
+    "Very pleased with this purchase overall.",
+]
+
+neutral_reviews = [
+    "Product is okay, nothing special about it.",
+    "Average quality for the price paid.",
+    "Decent product but I expected a bit more.",
+    "It works but has some minor issues.",
+    "Okay product, delivery was a bit slow.",
+    "Not bad but not great either honestly.",
+    "Does the job but could definitely be better.",
+    "Acceptable quality, meets basic needs.",
+    "Product is fine, packaging could improve.",
+    "Works as expected, nothing extraordinary.",
+    "Mediocre quality but functional enough.",
+    "It is alright, serves the purpose well.",
+    "Neither impressed nor disappointed with it.",
+    "Average experience overall, nothing wow.",
+    "Product is usable but has some limitations.",
+    "Okay for the price, not premium quality.",
+    "Gets the job done but nothing more.",
+    "Satisfactory product, could be improved.",
+    "Reasonable quality at this price range.",
+    "Works fine but feels a bit cheap.",
+]

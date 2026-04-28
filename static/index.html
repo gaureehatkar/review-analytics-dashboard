@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Analysis Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page">
+    <div class="login-box">
+      <div class="login-logo">📊</div>
+      <h2>Review Analytics</h2>
+      <p class="login-sub">Sign in to your seller dashboard</p>
+      <form id="login-form">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="e.g. seller_1" required />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p id="login-error" class="error hidden">Invalid credentials. Try again.</p>
+      </form>
+      <div class="login-hint">
+        <span>Demo: seller_1 / password1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard-page" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">📊 ReviewIQ</div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#">🏠 Overview</a>
+        <a class="nav-item" href="#">📈 Trends</a>
+        <a class="nav-item" href="#">💬 Reviews</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="seller-label">seller_1</span>
+        <button id="logout-btn" class="btn-logout">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Customer Review Dashboard</h1>
+          <p class="page-sub">Analyze sentiment and trends from your product reviews</p>
+        </div>
+        <div id="loading-indicator" class="loading hidden">⏳ Analyzing...</div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>From</label>
+          <input type="date" id="start-date" />
+        </div>
+        <div class="filter-group">
+          <label>To</label>
+          <input type="date" id="end-date" />
+        </div>
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="category-filter"><option value="">All Categories</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Brand</label>
+          <select id="brand-filter"><option value="">All Brands</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Product</label>
+          <select id="product-filter"><option value="">All Products</option></select>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:#e8f5e9">📝</div>
+          <div>
+            <div class="kpi-value" id="kpi-total">—</div>
+            <div class="kpi-label">Total Reviews</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:#e3f2fd">😊</div>
+          <div>
+            <div class="kpi-value" id="kpi-positive" style="color:#2e7d32">—</div>
+            <div class="kpi-label">Positive</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:#fff3e0">😐</div>
+          <div>
+            <div class="kpi-value" id="kpi-neutral" style="color:#e65100">—</div>
+            <div class="kpi-label">Neutral</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:#ffebee">😠</div>
+          <div>
+            <div class="kpi-value" id="kpi-negative" style="color:#c62828">—</div>
+            <div class="kpi-label">Negative</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <div class="chart-title">Sentiment Distribution</div>
+          <div id="sentiment-chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">💪 Top Strengths <span style="font-size:0.75rem;color:#888;font-weight:400">(most mentioned words in positive reviews)</span></div>
+          <div id="keywords-positive-chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">⚠️ Top Issues <span style="font-size:0.75rem;color:#888;font-weight:400">(most mentioned words in negative reviews)</span></div>
+          <div id="keywords-negative-chart"></div>
+        </div>
+      </div>
+
+      <!-- Root Causes & Suggestions -->
+      <div class="table-card" id="root-causes-section" style="margin-bottom:1.5rem">
+        <div class="table-header">
+          <div class="chart-title">🔍 Root Causes & Suggestions for Negative Reviews</div>
+          <div id="root-causes-count" class="table-count"></div>
+        </div>
+        <div id="root-causes-body"></div>
+      </div>
+
+      <!-- Reviews Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="chart-title">📋 Sample Reviews</div>
+          <div id="table-count" class="table-count"></div>
+        </div>
+        <div class="table-wrapper">
+          <table id="reviews-table">
+            <thead>
+              <tr>
+                <th>Review</th>
+                <th>Rating</th>
+                <th>Sentiment</th>
+                <th>Confidence</th>
+                <th>Product</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button id="prev-page" class="btn-page" disabled>← Prev</button>
+          <span id="page-info" class="page-info">Page 1</span>
+          <button id="next-page" class="btn-page">Next →</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
